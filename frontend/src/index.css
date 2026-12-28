@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+  --color-navy: #12305e;
+  --color-navy-light: #1f457f;
+  --color-brand: #1d5fd1;
+  --color-brand-dark: #174ca8;
+  --color-page: #f3f6fb;
+  --color-present: #047857;
+  --color-absent: #c2263a;
+}
+
+@layer base {
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-slate-900;
+  }
+}
