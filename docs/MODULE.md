@@ -66,6 +66,7 @@ Allows the teacher to add, view, edit, and delete students. Each student has a n
 - Deleting a student also deletes that student's attendance records.
 - The app asks for confirmation before deleting.
 - A teacher can manage one or more classes and choose a class to see only its students.
+- The teacher can search students by name or roll number on the Students, Mark Attendance, and Report pages.
 
 ---
 

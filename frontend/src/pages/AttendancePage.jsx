@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ClassFilter from "../components/ClassFilter.jsx";
+import StudentSearch from "../components/StudentSearch.jsx";
 import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
@@ -24,8 +25,15 @@ const AttendancePage = () => {
   const [hasChanges, setHasChanges] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const { classes, selectedClass, setSelectedClass, visibleStudents } =
-    useClassFilter(students);
+  const {
+    classes,
+    selectedClass,
+    setSelectedClass,
+    search,
+    setSearch,
+    classStudents,
+    visibleStudents,
+  } = useClassFilter(students);
 
   useEffect(() => {
     let isCurrent = true;
@@ -108,12 +116,12 @@ const AttendancePage = () => {
     }
   };
 
-  const statuses = visibleStudents
+  const statuses = classStudents
     .map((student) => marks[student.studentId])
     .filter(Boolean);
   const presentCount = statuses.filter((status) => status === "present").length;
   const absentCount = statuses.length - presentCount;
-  const unmarkedCount = visibleStudents.length - statuses.length;
+  const unmarkedCount = classStudents.length - statuses.length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -172,8 +180,20 @@ const AttendancePage = () => {
       />
 
       {students.length > 0 && (
+        <StudentSearch
+          value={search}
+          onChange={setSearch}
+          noResults={visibleStudents.length === 0}
+        />
+      )}
+
+      {students.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div
+            className={`overflow-x-auto rounded-xl border border-slate-200 bg-white ${
+              visibleStudents.length === 0 ? "hidden" : ""
+            }`}
+          >
             <table className="w-full text-left">
               <thead className="border-b border-slate-200 bg-slate-50 text-sm text-slate-600">
                 <tr>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ClassFilter from "../components/ClassFilter.jsx";
+import StudentSearch from "../components/StudentSearch.jsx";
 import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
@@ -8,8 +9,14 @@ const ReportPage = () => {
   const [summary, setSummary] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const { classes, selectedClass, setSelectedClass, visibleStudents } =
-    useClassFilter(summary);
+  const {
+    classes,
+    selectedClass,
+    setSelectedClass,
+    search,
+    setSearch,
+    visibleStudents,
+  } = useClassFilter(summary);
 
   useEffect(() => {
     const loadSummary = async () => {
@@ -64,6 +71,14 @@ const ReportPage = () => {
       />
 
       {summary.length > 0 && (
+        <StudentSearch
+          value={search}
+          onChange={setSearch}
+          noResults={visibleStudents.length === 0}
+        />
+      )}
+
+      {visibleStudents.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-left">
             <thead className="border-b border-slate-200 bg-slate-50 text-sm text-slate-600">

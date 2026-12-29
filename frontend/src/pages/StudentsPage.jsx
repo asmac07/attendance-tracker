@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ClassFilter from "../components/ClassFilter.jsx";
 import Modal from "../components/Modal.jsx";
 import StudentForm from "../components/StudentForm.jsx";
+import StudentSearch from "../components/StudentSearch.jsx";
 import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
@@ -16,8 +17,14 @@ const StudentsPage = () => {
   const [studentToDelete, setStudentToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
-  const { classes, selectedClass, setSelectedClass, visibleStudents } =
-    useClassFilter(students);
+  const {
+    classes,
+    selectedClass,
+    setSelectedClass,
+    search,
+    setSearch,
+    visibleStudents,
+  } = useClassFilter(students);
 
   useEffect(() => {
     const loadStudents = async () => {
@@ -111,6 +118,14 @@ const StudentsPage = () => {
       />
 
       {students.length > 0 && (
+        <StudentSearch
+          value={search}
+          onChange={setSearch}
+          noResults={visibleStudents.length === 0}
+        />
+      )}
+
+      {visibleStudents.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-left">
             <thead className="border-b border-slate-200 bg-slate-50 text-sm text-slate-600">
