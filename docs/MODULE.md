@@ -65,6 +65,7 @@ Allows the teacher to add, view, edit, and delete students. Each student has a n
 - A roll number is unique within its class for each teacher. Two classes can both have roll number 1.
 - Deleting a student also deletes that student's attendance records.
 - The app asks for confirmation before deleting.
+- A teacher can manage one or more classes and choose a class to see only its students.
 
 ---
 
@@ -93,6 +94,7 @@ Allows the teacher to choose a date and mark each student present or absent. The
 - Saving the same date again updates the records and does not create duplicates.
 - A future date is not allowed.
 - Status can only be `present` or `absent`.
+- The teacher can choose one class to mark. Saving keeps the marks of every class for that date.
 
 ---
 
@@ -114,7 +116,7 @@ Calculates and shows the attendance percentage of each student from the saved at
 
 ### Rules
 
-- The report shows only the logged-in teacher's students.
+- The report shows only the logged-in teacher's students, and can be filtered by class.
 - Percentage = (present days / total marked days) x 100, rounded to two decimal places.
 - Days with no record for a student are not counted.
 - A student with no records shows "No records" instead of 0%.
@@ -166,3 +168,9 @@ Unique index on `student` + `date`.
 | Report | Attendance Report |
 
 ---
+
+## Not Included
+
+- Student, parent, or principal login
+- Fees, marks, or timetable
+- Multiple schools

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ClassFilter from "../components/ClassFilter.jsx";
+import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
 const getToday = () =>
@@ -22,6 +24,8 @@ const AttendancePage = () => {
   const [hasChanges, setHasChanges] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const { classes, selectedClass, setSelectedClass, visibleStudents } =
+    useClassFilter(students);
 
   useEffect(() => {
     let isCurrent = true;
@@ -104,10 +108,12 @@ const AttendancePage = () => {
     }
   };
 
-  const statuses = Object.values(marks);
+  const statuses = visibleStudents
+    .map((student) => marks[student.studentId])
+    .filter(Boolean);
   const presentCount = statuses.filter((status) => status === "present").length;
   const absentCount = statuses.length - presentCount;
-  const unmarkedCount = students.length - statuses.length;
+  const unmarkedCount = visibleStudents.length - statuses.length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -159,6 +165,12 @@ const AttendancePage = () => {
         </div>
       )}
 
+      <ClassFilter
+        classes={classes}
+        selectedClass={selectedClass}
+        onSelect={setSelectedClass}
+      />
+
       {students.length > 0 && (
         <>
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
@@ -172,7 +184,7 @@ const AttendancePage = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {students.map((student) => (
+                {visibleStudents.map((student) => (
                   <tr key={student.studentId}>
                     <td className="px-3 py-3 sm:px-5">{student.className}</td>
                     <td className="px-3 py-3 sm:px-5">{student.rollNo}</td>

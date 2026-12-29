@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import ClassFilter from "../components/ClassFilter.jsx";
 import Modal from "../components/Modal.jsx";
 import StudentForm from "../components/StudentForm.jsx";
+import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
 const StudentsPage = () => {
@@ -14,6 +16,8 @@ const StudentsPage = () => {
   const [studentToDelete, setStudentToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const { classes, selectedClass, setSelectedClass, visibleStudents } =
+    useClassFilter(students);
 
   useEffect(() => {
     const loadStudents = async () => {
@@ -100,6 +104,12 @@ const StudentsPage = () => {
         </div>
       )}
 
+      <ClassFilter
+        classes={classes}
+        selectedClass={selectedClass}
+        onSelect={setSelectedClass}
+      />
+
       {students.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-left">
@@ -112,7 +122,7 @@ const StudentsPage = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
-              {students.map((student) => (
+              {visibleStudents.map((student) => (
                 <tr key={student.studentId}>
                   <td className="px-3 sm:px-5 py-3">{student.className}</td>
                   <td className="px-3 sm:px-5 py-3">{student.rollNo}</td>

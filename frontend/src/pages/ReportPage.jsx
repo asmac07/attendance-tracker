@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ClassFilter from "../components/ClassFilter.jsx";
+import useClassFilter from "../hooks/useClassFilter.js";
 import api, { getErrorMessage } from "../services/api.js";
 
 const ReportPage = () => {
   const [summary, setSummary] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const { classes, selectedClass, setSelectedClass, visibleStudents } =
+    useClassFilter(summary);
 
   useEffect(() => {
     const loadSummary = async () => {
@@ -53,6 +57,12 @@ const ReportPage = () => {
         </div>
       )}
 
+      <ClassFilter
+        classes={classes}
+        selectedClass={selectedClass}
+        onSelect={setSelectedClass}
+      />
+
       {summary.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-left">
@@ -67,7 +77,7 @@ const ReportPage = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
-              {summary.map((student) => (
+              {visibleStudents.map((student) => (
                 <tr key={student.studentId}>
                   <td className="px-3 py-4 sm:px-5">{student.className}</td>
                   <td className="px-3 py-4 sm:px-5">{student.rollNo}</td>
